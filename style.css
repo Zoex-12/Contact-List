@@ -3,6 +3,10 @@
   padding: 0;
   box-sizing: border-box;
 }
+a {
+  text-decoration: none !important;
+  color: inherit;
+}
 body {
   height: 100vh;
   width: 100vw;
@@ -92,4 +96,32 @@ body {
 }
 .icons > span {
   font-weight: 500;
+}
+
+.searchContainer {
+  width: 90%;
+  height: 45px;
+  background: #ffffff;
+}
+
+.input {
+  color: rgb(87, 85, 85);
+  font-weight: 500;
+  display: flex;
+}
+.input #Search {
+  border: none;
+  &:focus-within {
+    outline: none;
+  }
+}
+.btn:hover {
+  color: black;
+  transform: scale(0.9);
+}
+
+.bi::before,
+[class*=" bi-"]::before,
+[class^="bi-"]::before {
+  font-weight: bolder !important;
 }
