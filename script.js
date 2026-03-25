@@ -1,4 +1,4 @@
-const apiEnd = "https://randomuser.me/api/1.4/?results=5";
+const apiEnd = "https://randomuser.me/api/1.4/?results=6";
 
 let userData = [];
 
@@ -8,6 +8,7 @@ const appPage = document.getElementById("appPage");
 
 const HomePage = document.getElementById("homePage");
 const slider = document.getElementById("mySlide");
+const contactPage = document.getElementById("contactPage");
 
 slider.addEventListener("input", (e) => {
   const label = document.getElementById("label");
@@ -26,7 +27,16 @@ const displayAppScreen = () => {
 
   appPage.style.display = "block";
 };
+const displayContactScreen = () => {
+  appPage.remove();
 
+  contactPage.style.display = "block";
+  fetchUsers(apiEnd);
+};
+const contactIcon = document.getElementById("icon");
+contactIcon.addEventListener("click", () => {
+  displayContactScreen();
+});
 const fetchUsers = async (url) => {
   // fetch(url)
   //   .then((response) => {
@@ -73,8 +83,6 @@ const fetchUsers = async (url) => {
   // const data = await response.json();
   // console.log(data);
 };
-
-fetchUsers(apiEnd);
 
 const displayUser = (userList) => {
   let str = "";
@@ -182,15 +190,17 @@ const displayUser = (userList) => {
 
   const ListElm = document.getElementById("userAccordian");
   ListElm.innerHTML = str;
+  document.getElementById("userCount").innerText =
+    `${userList.length} Contacts`;
 };
 
 const search = () => {
   document.getElementById("Search").addEventListener("keyup", (e) => {
     const { value } = e.target;
     const filteredUsers = userData.filter((item) => {
-      if (item.name.first.includes(value) || item.name.last.includes(value)) {
-        return item;
-      }
+      const name = (item.name.first + " " + item.name.last).toLowerCase();
+
+      return name.includes(value.toLowerCase());
     });
     if (filteredUsers.length === 0) {
       document.getElementById("userCount").innerText = `${0} contacts`;
